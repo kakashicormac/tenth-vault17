@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800;6..12,900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --navy:#0a2540;
+  --navy-2:#0e2f52;
+  --blue:#1d6ff2;
+  --blue-dark:#1559c7;
+  --blue-soft:#eaf3ff;
+  --yellow:#22d3ee;
+  --ink:#12263a;
+  --ink-soft:#5b6b7c;
+  --line:#e8dcc8;
+  --line-warm:#e8dcc8;
+  --surface:#ffffff;
+  --cyan:#22d3ee;
+  --warm-bg:#faf6f0;
+  --warm-wash:#f5efe6;
+  --brown:#c9a27e;
+  --brown-soft:#e8dcc8;
+  --brown-deep:#8a5a2e;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:#faf6f0;color:var(--ink);font-family:'Nunito Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.font-display{font-family:'Fredoka','Nunito Sans',system-ui,sans-serif;letter-spacing:.01em}
+::selection{background:#bcd8ff;color:var(--navy)}
+input,button,select,textarea{font-family:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed}
+/* Custom pen cursor — large, clearly visible drawn pen, with pointer fallback. */
+html,body,*,*::before,*::after{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M10 38 L30 10 L38 14 L18 42 Z' fill='%230a2540'/%3E%3Cpath d='M10 38 L18 42 L14 46 L6 42 Z' fill='%2322d3ee'/%3E%3Cpath d='M30 10 L38 14 L34 6 L28 6 Z' fill='%231d6ff2'/%3E%3C/svg%3E") 8 40,pointer !important}
+:focus-visible{outline:3px solid rgba(29,111,242,.45);outline-offset:2px;border-radius:8px}
+
+.eyebrow{font-size:12px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.hero-bg{background:linear-gradient(180deg,#f7eee0 0%,#faf6f0 52%,#f5efe6 100%)}
+.dots{background-image:radial-gradient(rgba(201,162,126,.32) 2px,transparent 2.5px);background-size:20px 20px}
+.warm-shell{background-color:#faf6f0;background-image:radial-gradient(900px 480px at 12% -80px,rgba(232,220,200,.75),transparent 62%),radial-gradient(760px 420px at 92% 8%,rgba(201,162,126,.18),transparent 60%),radial-gradient(rgba(120,84,45,.055) 1px,transparent 1.2px);background-size:auto,auto,22px 22px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .75s cubic-bezier(.22,1,.36,1),transform .75s cubic-bezier(.22,1,.36,1);transition-delay:var(--d,0ms);will-change:opacity,transform}
+.reveal.in{opacity:1;transform:none}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.rise{animation:riseIn .85s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.floaty{animation:floaty 6s ease-in-out infinite}
+@keyframes drawStroke{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}
+.underline-stroke path{stroke-dasharray:220;animation:drawStroke 1s cubic-bezier(.22,1,.36,1) .55s both}
+
+.lift{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s cubic-bezier(.22,1,.36,1),border-color .3s ease}
+.lift:hover{transform:translateY(-5px);box-shadow:0 20px 36px -18px rgba(74,52,28,.30),0 6px 16px -10px rgba(74,52,28,.18);border-color:rgba(201,162,126,.55)}
+.btn-arrow svg.arr{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.btn-arrow:hover svg.arr{transform:translateX(4px)}
+.card-arrow{transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s,color .3s}
+.group:hover .card-arrow{transform:translateX(3px)}
+
+.acc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1)}
+.acc.open{grid-template-rows:1fr}
+.acc>div{overflow:hidden}
+
+@keyframes panelIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.panel-in{animation:panelIn .4s cubic-bezier(.22,1,.36,1) both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.fade-in{animation:fadeIn .3s ease both}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.25}}
+.pulse-dot{animation:pulseDot 1.2s ease-in-out infinite}
+.ruled{background-image:linear-gradient(to bottom,transparent 31px,#e7eff8 32px);background-size:100% 32px}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal,.rise,.floaty,.panel-in,.fade-in,.pulse-dot,.underline-stroke path{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
+  .lift:hover{transform:none}
+}
+
+/* Mascot + premium motion polish */
+@keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-11px) rotate(.8deg)}}
+.mascot-float{animation:mascotFloat 5.5s ease-in-out infinite;transition:transform .45s cubic-bezier(.22,1,.36,1);filter:drop-shadow(0 22px 22px rgba(10,37,64,.28))}
+.mascot-tilt:hover .mascot-float,.mascot-tilt:active .mascot-float{animation-play-state:paused;transform:rotate(-3deg) scale(1.025)}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.75) rotate(0deg)}50%{opacity:1;transform:scale(1.15) rotate(18deg)}}
+.twinkle{animation:twinkle 2.6s ease-in-out infinite}
+.twinkle-2{animation:twinkle 3.4s ease-in-out .7s infinite}
+.twinkle-3{animation:twinkle 3s ease-in-out 1.3s infinite}
+@keyframes buddyWiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg) translateY(-4px)}55%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}}
+.buddy-wiggle{animation:buddyWiggle .7s ease-in-out}
+@keyframes gradientSlide{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.gradient-accent{background:linear-gradient(90deg,#0a2540,#1d6ff2,#22d3ee,#1d6ff2,#0a2540);background-size:220% 100%;animation:gradientSlide 7s ease infinite}
+.gradient-text{background:linear-gradient(90deg,#1559c7,#22d3ee,#1559c7);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradientSlide 6s ease infinite}
+
+/* My Notes — real school notebook page */
+.notebook-paper{
+  background-color:#fffdf7;
+  background-image:
+    radial-gradient(rgba(120,84,45,.045) 1px,transparent 1.3px),
+    linear-gradient(to bottom,transparent 27px,rgba(96,150,210,.38) 28px),
+    linear-gradient(90deg,transparent 51px,rgba(232,90,110,.55) 52px,rgba(232,90,110,.55) 53px,transparent 54px);
+  background-size:22px 22px,100% 28px,100% 100%;
+  box-shadow:0 24px 44px -20px rgba(74,52,28,.38),0 8px 18px -10px rgba(74,52,28,.18),inset 0 0 0 1px rgba(201,162,126,.35);
+}
+.notebook-holes{
+  background-image:radial-gradient(circle at 14px 50%,#faf6f0 6px,rgba(74,52,28,.22) 6.5px,rgba(255,255,255,.9) 7.5px,transparent 8px);
+  background-size:100% 92px;
+  background-repeat:repeat-y;
+}
+.notebook-grid{
+  background-color:#fffdf7;
+  background-image:radial-gradient(rgba(96,150,210,.28) 1.2px,transparent 1.6px),radial-gradient(rgba(120,84,45,.05) 1px,transparent 1.3px);
+  background-size:18px 18px,22px 22px;
+}
+.doc-editor{outline:none;caret-color:#1559c7}
+.doc-editor h2{font-family:'Fredoka','Nunito Sans',system-ui,sans-serif;font-size:1.45rem;font-weight:600;line-height:28px;color:var(--navy);margin:0 0 28px}
+.doc-editor h3{font-family:'Fredoka','Nunito Sans',system-ui,sans-serif;font-size:1.15rem;font-weight:600;line-height:28px;color:var(--navy);margin:0 0 28px}
+.doc-editor p,.doc-editor div{margin:0 0 28px;line-height:28px}
+.doc-editor ul{list-style:disc;padding-left:1.5rem;margin:0 0 28px;line-height:28px}
+.doc-editor ol{list-style:decimal;padding-left:1.5rem;margin:0 0 28px;line-height:28px}
+.doc-editor li{line-height:28px}
+.doc-editor mark{background:#fff0a8;padding:0 .12em}
+
+@media (prefers-reduced-motion:reduce){
+  .mascot-float,.twinkle,.twinkle-2,.twinkle-3,.buddy-wiggle,.gradient-accent,.gradient-text{animation:none!important}
+  .mascot-tilt:hover .mascot-float{transform:none}
+}
+
+/* Blunt corners everywhere — only Search + Subject stay round */
+.rounded-full,.rounded-3xl,.rounded-2xl,.rounded-xl,.rounded,.rounded-\[28px\],.rounded-\[24px\] { border-radius: 2px !important; }
+.rounded-b-full { border-radius: 0 0 2px 2px !important; }
+.pulse-dot { border-radius: 9999px !important; }
+.keep-round.rounded-full { border-radius: 9999px !important; }
+.keep-round.rounded-3xl { border-radius: 24px !important; }
+.keep-round.rounded-2xl { border-radius: 16px !important; }
+.keep-round.rounded-xl { border-radius: 12px !important; }
+:focus-visible { border-radius: 2px !important; }
+.keep-round:focus-visible { border-radius: 9999px !important; }
+
+/* Floating glass navigation — the only 18px-rounded surface. Content cards stay square (2px). */
+.glass-panel{border-radius:18px !important;background:linear-gradient(160deg,rgba(255,253,248,.88),rgba(245,239,230,.72));backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);border:1px solid rgba(201,162,126,.45);box-shadow:0 24px 48px -18px rgba(74,52,28,.30),0 8px 20px -10px rgba(74,52,28,.18),inset 0 1px 0 rgba(255,255,255,.9)}
+.glass-item{border-radius:12px;transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s ease,box-shadow .3s ease,color .3s ease}
+.glass-item:hover{transform:translateX(4px);background:rgba(255,255,255,.78);box-shadow:0 10px 22px -12px rgba(74,52,28,.35),0 0 0 1px rgba(201,162,126,.35)}
+.glass-item.active{background:linear-gradient(135deg,rgba(232,220,200,.95),rgba(255,253,248,.95));box-shadow:0 10px 22px -12px rgba(74,52,28,.38),inset 0 0 0 1px rgba(201,162,126,.55),0 0 18px rgba(34,211,238,.18)}
+.glass-bottom{background:linear-gradient(180deg,rgba(255,253,248,.82),rgba(245,239,230,.88));backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);border-top:1px solid rgba(201,162,126,.45);box-shadow:0 -12px 28px -16px rgba(74,52,28,.30)}
+.glass-bottom-item{transition:transform .3s cubic-bezier(.22,1,.36,1),background .3s ease,color .3s ease}
+.glass-bottom-item:hover{transform:translateY(-2px)}
+.glass-bottom-item.active{background:linear-gradient(135deg,rgba(232,220,200,.95),rgba(255,255,255,.9));box-shadow:inset 0 0 0 1px rgba(201,162,126,.5)}
+/* Premium square content cards: thin warm border + soft warm shadow. */
+article, .lift{border-color:var(--line-warm)}
+
+/* FINAL: English only, cyan gradient hero, book mascot wave, glossy sidebar */
+body{background:linear-gradient(180deg,#faf6f0 0%,#eaf6ff 38%,#ffffff 100%)}
+.mascot-hero{position:relative}
+.mascot-img{transition:transform .35s ease; transform-origin:bottom center}
+.mascot-hero:hover .mascot-img{animation:mascotWave 1s ease-in-out infinite}
+.mascot-bubble{opacity:0; transform:translateY(8px) scale(.95); transition:.3s; display:inline-block; background:#0a2540; color:#fff; padding:8px 14px; border-radius:16px; font-weight:800; font-size:14px; box-shadow:0 12px 30px rgba(10,37,64,.25)}
+.mascot-hero:hover .mascot-bubble{opacity:1; transform:translateY(0) scale(1)}
+@keyframes mascotWave{0%,100%{transform:rotate(0deg) translateY(0)}25%{transform:rotate(-5deg) translateY(-6px)}75%{transform:rotate(5deg) translateY(-4px)}}
+/* translucent glossy left sidebar */
+.glass-nav, aside{backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); background:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.35) 55%,rgba(34,211,238,.18)); border:1px solid rgba(255,255,255,.55); box-shadow:0 18px 40px rgba(10,37,64,.14), inset 0 1px 0 rgba(255,255,255,.8)}
+
+/* ===== DEMO-MATCH FIX v2: wave + shine + glossy + cyan nav + centered left nav ===== */
+/* LEFT NAV: stays FIXED + centered via Tailwind top-1/2 -translate-y-1/2. NEVER set position:relative here, that breaks centering and pushes it to top. */
+aside.glass-panel.nav-glossy{background:linear-gradient(160deg,rgba(255,255,255,.92),rgba(235,246,255,.72) 55%,rgba(34,211,238,.22));backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(255,255,255,.65);box-shadow:0 24px 48px -18px rgba(10,37,64,.35),inset 0 1px 0 rgba(255,255,255,.95)}
+.nav-cyan-top{display:block;box-shadow:0 2px 10px rgba(34,211,238,.65)}
+/* MASCOT WAVE: .mascot-hero is on SAME wrapper as .mascot-tilt in App.tsx */
+.mascot-hero{position:relative}
+.mascot-hero .mascot-img{transform-origin:bottom center;transition:transform .3s ease}
+.mascot-hero:hover .mascot-img{animation:mascotWave 0.9s ease-in-out infinite}
+@keyframes mascotWave{0%,100%{transform:rotate(0deg) translateY(0)}20%{transform:rotate(-8deg) translateY(-7px)}40%{transform:rotate(7deg) translateY(-4px)}60%{transform:rotate(-5deg) translateY(-6px)}80%{transform:rotate(4deg) translateY(-3px)}}
+.mascot-bubble{opacity:0;transform:translateY(8px) scale(.9) rotate(-4deg);transition:all .25s ease;display:inline-block;background:#0a2540;color:#fff;padding:8px 14px;border-radius:16px 16px 16px 4px;font-weight:800;font-size:15px;box-shadow:0 12px 30px rgba(10,37,64,.35);pointer-events:none}
+.mascot-hero:hover .mascot-bubble{opacity:1;transform:translateY(0) scale(1) rotate(-2deg)}
+/* BOX SHINE */
+.shine-box, article{position:relative;overflow:hidden}
+.shine-box::after, article::after{content:"";position:absolute;top:0;left:0;width:55%;height:100%;background:linear-gradient(105deg,transparent 0%,rgba(255,255,255,0) 20%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 80%,transparent 100%);transform:translateX(-220%) skewX(-20deg);transition:transform .75s ease;pointer-events:none;z-index:2}
+.shine-box:hover::after, article:hover::after{transform:translateX(280%) skewX(-20deg)}
+.shine-box:hover, article:hover{box-shadow:0 18px 36px -14px rgba(10,37,64,.28),0 0 0 1px rgba(34,211,238,.35),inset 0 1px 0 rgba(255,255,255,.9)}
+button.shine-box{position:relative;overflow:hidden}
+
+
+/* PRICE TAG FLIP - 3D flip on hover, keeps -translate-x-1/2 centering */
+.price-flip{transform:translateX(-50%);transition:transform .8s cubic-bezier(.22,1,.36,1);transform-style:preserve-3d;will-change:transform}
+.mascot-hero:hover ~ .price-flip, .price-flip:hover{transform:translateX(-50%) rotateY(360deg)}
+
+/* HERO CONTRAST FIX: hero stays LIGHT (original demo) so dark text is readable. Cyan is only accent, NOT full hero background. */
+section:first-of-type{background:linear-gradient(180deg,#faf6f0 0%,#eaf6ff 60%,#ffffff 100%) !important}
+section:first-of-type h1{color:#0a2540 !important;text-shadow:none !important}
+section:first-of-type h1 span{color:#1d6ff2 !important}
+section:first-of-type p{color:#12263a !important}
+section:first-of-type p span{color:inherit !important}
+/* Start 30-Minute Free Trial button: dark navy bg + WHITE bold text, never light-blue on blue */
+section:first-of-type a, section:first-of-type button{color:inherit}
+a[href*="trial"], button{--tw-text-opacity:1}
+/* STUDY TOOLS label must be dark, not faint light-blue on blue */
+section:first-of-type .study-tools-label, section:first-of-type small{color:#0a2540 !important;opacity:1 !important}
+
+/* GLOW FIX v5: Start / Pricing / black tool buttons must GLOW like demo, not dull */
+/* Start 30-Min Free Trial = primaryBtn */
+.primaryBtn, button[class*="primaryBtn"]{box-shadow:0 0 0 1px rgba(29,111,242,.35),0 14px 30px -8px rgba(29,111,242,.65),0 0 24px rgba(29,111,242,.45) !important;position:relative;overflow:hidden}
+.primaryBtn:hover{box-shadow:0 0 0 1px rgba(29,111,242,.5),0 18px 38px -8px rgba(29,111,242,.8),0 0 38px rgba(34,211,238,.6) !important;transform:translateY(-2px)}
+.primaryBtn::after{content:"";position:absolute;top:0;left:0;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-220%) skewX(-20deg);transition:transform .8s ease;pointer-events:none}
+.primaryBtn:hover::after{transform:translateX(280%) skewX(-20deg)}
+/* See Pricing = ghostBtn */
+.ghostBtn{box-shadow:0 0 0 1px rgba(201,162,126,.6),0 12px 26px -10px rgba(138,90,46,.4),0 0 18px rgba(34,211,238,.25) !important;position:relative;overflow:hidden}
+.ghostBtn:hover{box-shadow:0 0 0 1px rgba(34,211,238,.6),0 16px 32px -10px rgba(29,111,242,.45),0 0 28px rgba(34,211,238,.45) !important;transform:translateY(-2px)}
+/* Black tool buttons: label MUST be white on black, + cyan glow */
+.tool-glow{box-shadow:0 10px 26px -10px rgba(0,0,0,.7),0 0 18px rgba(34,211,238,.35) !important;position:relative;overflow:hidden}
+.tool-glow:hover{box-shadow:0 14px 32px -10px rgba(0,0,0,.8),0 0 28px rgba(34,211,238,.6) !important;transform:translateY(-2px)}
+.tool-glow .tool-label{color:#fff !important}
+.tool-glow::after{content:"";position:absolute;top:0;left:0;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:translateX(-220%) skewX(-20deg);transition:transform .8s ease;pointer-events:none}
+.tool-glow:hover::after{transform:translateX(280%) skewX(-20deg)}
